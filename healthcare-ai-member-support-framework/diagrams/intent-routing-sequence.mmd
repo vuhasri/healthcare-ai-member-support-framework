@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant Member
+    participant Channel as Chat/Call/App Channel
+    participant Intake as Intake Layer
+    participant AI as AI Orchestration Agent
+    participant Rules as Privacy & Business Rules
+    participant Queue as Specialist Queue
+    participant Human as Human Agent
+
+    Member->>Channel: Sends support request
+    Channel->>Intake: Capture message or transcript
+    Intake->>AI: Normalized request + auth status
+    AI->>AI: Detect intent and entities
+    AI->>Rules: Check risk, privacy, policy
+    Rules-->>AI: Allowed actions and constraints
+    AI->>AI: Create summary and routing decision
+    alt Low risk and high confidence
+        AI-->>Member: Approved response
+    else Specialist needed
+        AI->>Queue: Route with summary
+    else Human required
+        AI->>Human: Escalate with minimized context
+    end

@@ -1,0 +1,17 @@
+flowchart TD
+    A[Member Request Received] --> B[Authenticate / Verify Context]
+    B --> C[Detect Intent & Risk Level]
+    C --> D[Apply Privacy and Business Rules]
+    D --> E{High Confidence?}
+    E -- No --> H[Escalate or Ask Clarifying Question]
+    E -- Yes --> F{Low Risk?}
+    F -- Yes --> G[Resolve with AI]
+    F -- No --> I{Sensitive or Regulated Request?}
+    I -- Yes --> J[Escalate to Human Agent]
+    I -- No --> K{Specialist Queue Available?}
+    K -- Yes --> L[Route to Specialist Team]
+    K -- No --> J
+    G --> M[Log Decision and Outcome]
+    H --> M
+    J --> M
+    L --> M

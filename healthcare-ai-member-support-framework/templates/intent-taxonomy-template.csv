@@ -1,0 +1,4 @@
+Intent ID,Intent Name,Example Member Message,Risk Category,Authentication Required,AI Resolution Allowed,Default Route,Escalation Triggers
+id_card_help,ID Card Help,How do I get my ID card?,low_risk_navigation,Yes,Yes,Digital Self-Service,identity mismatch; repeated failure
+claims_question,Claims Question,Why did I get a bill?,account_specific_financial,Yes,Limited,Claims Support,low confidence; complaint; exception
+clinical_urgency,Clinical Urgency,I feel chest pain after medication,clinical_or_safety,No,No,Human/Urgent Escalation,always escalate

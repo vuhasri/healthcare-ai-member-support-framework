@@ -1,0 +1,18 @@
+flowchart LR
+    A[Member Channels<br/>Chat • Voice • Mobile App • Portal] --> B[Conversation Intake Layer<br/>Transcription • Normalization • Language Detection]
+    B --> C[Authentication / Context Check]
+    C --> D[AI Orchestration Agent]
+    D --> D1[Intent Detection]
+    D --> D2[Entity Extraction]
+    D --> D3[Knowledge Retrieval]
+    D --> D4[Issue Summarization]
+    D --> D5[Routing Decision]
+    D --> D6[Next-Best Action]
+    G[Business Rules & Privacy Guardrails<br/>Minimum Necessary Data • PHI Handling • Consent • Audit] --> D
+    D --> E{Decision}
+    E -->|Low risk + high confidence| F[Resolve with AI]
+    E -->|Specialist needed| H[Route to Specialist Queue]
+    E -->|Sensitive / complex / low confidence| I[Escalate to Human Agent]
+    F --> J[Audit + Monitor]
+    H --> J
+    I --> J

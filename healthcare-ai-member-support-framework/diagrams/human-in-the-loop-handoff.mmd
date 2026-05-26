@@ -1,0 +1,11 @@
+flowchart LR
+    A[AI detects escalation trigger] --> B[Create privacy-minimized summary]
+    B --> C[Attach detected intent, confidence, and reason]
+    C --> D[Transfer to human agent or specialist queue]
+    D --> E[Human reviews context]
+    E --> F{Human override needed?}
+    F -- Yes --> G[Correct intent/route/summary]
+    F -- No --> H[Continue support]
+    G --> I[Log override for quality improvement]
+    H --> I
+    I --> J[Update taxonomy, rules, or knowledge source]
